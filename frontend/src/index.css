@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+
+/* Colour tokens. The landing page always uses the light values. App pages switch with data-theme. */
+:root {
+  --plaster: #d9dad8;
+  --background: #f1f2f0;
+  --surface: #ffffff;
+  --sunken: #e7e8e6;
+  --panel: #e4e5e3;
+  --text: #17191b;
+  --ink: #1f3f8f;
+  --ink-strong: #18337a;
+  --on-ink: #ffffff;
+  --free: #1e7f5c;
+  --pending: #9a6410;
+  --booked: #a8372e;
+  --muted: #4a4e52;
+  --line: #d4d6d3;
+  --line-strong: #a9aeab;
+  --night: #101214;
+  --night-text: #e8eae7;
+  --night-ink: #8faaf0;
+  --shadow: 40 44 42;
+}
+
+[data-theme='dark'] {
+  --background: #101214;
+  --surface: #191c1f;
+  --sunken: #141619;
+  --panel: #15181a;
+  --text: #e8eae7;
+  --ink: #8faaf0;
+  --ink-strong: #a9bff5;
+  --on-ink: #101214;
+  --free: #4fc08d;
+  --pending: #e0a84a;
+  --booked: #ec7a6f;
+  --muted: #a3a8ac;
+  --line: #2c3135;
+  --line-strong: #4a5156;
+  --shadow: 0 0 0;
+}
+
+@theme inline {
+  --color-plaster: var(--plaster);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-panel: var(--panel);
+  --color-ink-strong: var(--ink-strong);
+  --color-on-ink: var(--on-ink);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-ink: var(--ink);
+  --color-free: var(--free);
+  --color-pending: var(--pending);
+  --color-booked: var(--booked);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-night: var(--night);
+  --color-night-text: var(--night-text);
+  --color-night-ink: var(--night-ink);
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--background);
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* A raised plaster surface: light from the upper left, shadow to the lower right. */
+.raised {
+  box-shadow:
+    -1px -1px 0 rgb(255 255 255 / 0.7),
+    1px 2px 2px rgb(var(--shadow) / 0.08),
+    10px 16px 34px -12px rgb(var(--shadow) / 0.28);
+}
+[data-theme='dark'] .raised {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 8px 20px -10px rgb(0 0 0 / 0.7);
+}
+
+.plane {
+  box-shadow:
+    4px 8px 14px -6px rgb(30 34 32 / 0.16),
+    30px 48px 80px -32px rgb(30 34 32 / 0.4);
+}
+
+/* Flat plaster behind text that sits on the relief. */
+.text-wash {
+  position: relative;
+  isolation: isolate;
+}
+.text-wash::before {
+  content: '';
+  position: absolute;
+  inset: -3rem -3.5rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(217 218 216 / 0.94), rgb(217 218 216 / 0.82) 55%, rgb(217 218 216 / 0));
+  pointer-events: none;
+}
+
+/* Feature planes tilt with scroll speed (set by the landing scroll code), then settle. */
+.bendy {
+  transform: rotateX(calc(var(--bend, 0) * -9deg)) skewY(calc(var(--bend, 0) * 0.5deg));
+  will-change: transform;
+}
+.bend-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(23 25 27 / 0.1), transparent 45%, transparent 60%, rgb(255 255 255 / 0.25));
+  opacity: max(var(--bend, 0), calc(var(--bend, 0) * -1));
+}
+
+/* The closing text appears once the night has fallen. */
+.night-fade {
+  opacity: clamp(0, calc((var(--night, 1) - 0.62) * 3.2), 1);
+}
+
+/* Held slots use diagonal hatching, so they differ without relying on colour. */
+.hatched {
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--pending) 18%, transparent) 0 2px, transparent 2px 7px);
+}
+
+/* App pages. In a layer so Tailwind utilities (w-auto, py-2 and so on) can override them. */
+@layer components {
+
+/* A sheet of paper: the permission letter. Stays light in both themes, like a printed page. */
+.paper {
+  --text: #17191b;
+  --muted: #4a4e52;
+  --line: #d4d6d3;
+  --ink: #1f3f8f;
+  --free: #1e7f5c;
+  --pending: #9a6410;
+  --booked: #a8372e;
+  color: var(--text);
+  background: #fdfdfb;
+  box-shadow:
+    0 1px 2px rgb(var(--shadow) / 0.1),
+    0 18px 40px -18px rgb(var(--shadow) / 0.35);
+}
+[data-theme='dark'] .paper {
+  background: #e9eae6;
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.9);
+}
+
+/* Form fields share one look. */
+.field {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.6rem 0.75rem;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.field:disabled { opacity: 0.6; }
+.field[aria-invalid='true'] { border-color: var(--booked); }
+select.field {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* Loading placeholder blocks. */
+.skeleton {
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--sunken), color-mix(in srgb, var(--sunken) 55%, var(--surface)), var(--sunken));
+  background-size: 200% 100%;
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+@keyframes skeleton {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+}
+
+dialog::backdrop { background: rgb(16 18 20 / 0.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body, [data-theme] { background: white !important; }
+  .paper { box-shadow: none !important; }
+}
