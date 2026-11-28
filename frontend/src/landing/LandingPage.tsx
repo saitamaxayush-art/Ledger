@@ -85,7 +85,7 @@ export default function LandingPage() {
   const setHour = (h: number, byUser: boolean) => {
     if (byUser) {
       userChoseHour.current = true
-      if (h !== store.hour) sound.step(h)
+      if (h !== store.hour) sound.step()
     }
     store.hour = h
     store.hourChangedAt = performance.now() / 1000
@@ -116,12 +116,7 @@ export default function LandingPage() {
     resetStore()
     store.hour = 11
     store.onHoverRoom = setHoverRoom
-    store.onHoverPart = (x, kind, id) => {
-      // In the day chapter, free and booked rooms sound different.
-      const inDay = store.toDay > 0.5 && store.toFeatures < 0.5
-      const status = inDay && id && id in DEMO_DAY ? (statusAt(id, store.hour).free ? 'free' : 'booked') : null
-      sound.hover(x, kind, status)
-    }
+    store.onHoverPart = () => sound.hover()
     return () => {
       store.onHoverRoom = () => {}
       store.onHoverPart = () => {}

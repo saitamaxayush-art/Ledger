@@ -109,21 +109,22 @@ export const sound = {
     emit()
   },
 
-  /** Pointer moved onto an object in the model. x runs across the campus from about -11 to 11. */
-  hover(x: number, kind: 'room' | 'prop', status: 'free' | 'booked' | null) {
-    if (!allow('hover', 55)) return
-    const i = Math.max(0, Math.min(SCALE.length - 1, Math.round(((x + 11) / 22) * (SCALE.length - 1))))
-    if (kind === 'prop') return bell(SCALE[Math.min(SCALE.length - 1, i + 2)] * 2, { gain: 0.018, decay: 0.7, bright: 0.4 })
-    if (status === 'booked') return bell(SCALE[i] / 2, { gain: 0.045, decay: 1.2, bright: 0.3 })
-    bell(SCALE[i], { gain: status === 'free' ? 0.055 : 0.045, decay: 1.6 })
+  /**
+   * Pointer moved onto an object in the model. Always the same soft note, whatever the object.
+   * Each one varies very slightly in tuning and volume, so repeats sound natural, not mechanical.
+   */
+  hover() {
+    if (!allow('hover', 90)) return
+    const drift = 1 + (Math.random() - 0.5) * 0.004
+    bell(SCALE[5] * drift, { gain: 0.04 + Math.random() * 0.008, decay: 1.4, bright: 0.5 })
   },
   /** A very quiet tick for buttons and links. */
   tick() {
     if (allow('tick', 90)) bell(1318.5, { gain: 0.012, decay: 0.25, bright: 0 })
   },
-  /** The time slider moved by one hour. */
-  step(hour: number) {
-    if (allow('step', 40)) bell(SCALE[(hour - 8) % SCALE.length], { gain: 0.025, decay: 0.5, bright: 0.2 })
+  /** The time slider moved by one hour. The same quiet note every step. */
+  step() {
+    if (allow('step', 40)) bell(SCALE[5], { gain: 0.02, decay: 0.5, bright: 0.2 })
   },
   /** The letter reached the next signer. */
   signed() {
