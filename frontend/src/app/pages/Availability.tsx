@@ -125,7 +125,7 @@ export default function Availability() {
           {onlyFree ? 'Try a different time, or a shorter slot. Held spaces may free up if the request is rejected.' : 'An admin can add spaces on the Spaces and items page.'}
         </Empty>
       ) : (
-        <ul className="border-b border-line">
+        <ul data-rows className="border-b border-line">
           {rows.map(({ a, space }) => {
             const action = a.status === 'FREE' && !past ? actionFor(space.id, space.type) : null
             return (

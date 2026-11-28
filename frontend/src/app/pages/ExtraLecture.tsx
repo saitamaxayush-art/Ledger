@@ -21,7 +21,7 @@ export function LectureList({ date }: { date: string }) {
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />
   if (mine.length === 0) return <Empty title="No timetabled lectures">You have no lectures in the timetable on {formatDate(date)}.</Empty>
   return (
-    <ul className="border-b border-line">
+    <ul data-rows className="border-b border-line">
       {mine.map((e) => (
         <li key={e.id} className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-line py-4 sm:grid-cols-[4.25rem_minmax(0,1fr)_auto] sm:items-center">
           <p className="text-sm leading-snug font-semibold tabular-nums">
@@ -211,7 +211,7 @@ export default function ExtraLecture() {
         ) : upcoming.length === 0 ? (
           <Empty title="No extra lectures booked">Lectures you book above appear here, and you can cancel them.</Empty>
         ) : (
-          <ul className="border-b border-line">
+          <ul data-rows className="border-b border-line">
             {upcoming.map((b) => (
               <BookingRow key={b.id} booking={b} showDate spaceName={look.spaceName(b.spaceId)} who="" actions={<CancelBookingButton booking={b} spaceName={look.spaceName(b.spaceId)} />} />
             ))}

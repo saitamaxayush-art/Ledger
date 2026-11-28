@@ -261,7 +261,7 @@ function Items() {
       ) : q.data.length === 0 ? (
         <Empty title="No items yet">Add microphones, projectors, chairs and anything else clubs can ask for.</Empty>
       ) : (
-        <ul className="border-b border-line">
+        <ul data-rows className="border-b border-line">
           {q.data.map((i) => (
             <li key={i.id} className="flex items-center justify-between gap-3 border-t border-line py-2.5">
               <div>

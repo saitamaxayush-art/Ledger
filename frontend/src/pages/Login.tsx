@@ -6,6 +6,7 @@ import { APP_NAME, DISCLAIMER } from '../config'
 import { USE_MOCK, errorMessage, isApiError } from '../api'
 import { useAuth } from '../auth/AuthProvider'
 import { ThemeScope } from '../theme/ThemeProvider'
+import { ThemeToggle } from '../theme/ThemeToggle'
 import { Button, Field, FormAlert, useTitle } from '../components/ui'
 
 /** Demo accounts from the mock seed. The password for all of them is "demo". */
@@ -61,10 +62,13 @@ export default function Login() {
         <Link to="/" className="font-serif text-[28px] leading-none">
           {APP_NAME}
         </Link>
-        <Link to="/" className="flex items-center gap-1.5 text-sm text-muted hover:text-text">
-          <ArrowLeft size={16} aria-hidden="true" />
-          Home
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link to="/" className="flex items-center gap-1.5 text-sm text-muted hover:text-text">
+            <ArrowLeft size={16} aria-hidden="true" />
+            Home
+          </Link>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main className="mx-auto grid w-full max-w-[68rem] flex-1 gap-12 px-5 py-8 md:py-14 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-20">

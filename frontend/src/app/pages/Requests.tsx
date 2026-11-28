@@ -23,7 +23,7 @@ function Waiting() {
       ) : q.data.length === 0 ? (
         <Empty title="Nothing to sign">Letters sent to you appear here. You also get a notification for each one.</Empty>
       ) : (
-        <ul className="border-b border-line">
+        <ul data-rows className="border-b border-line">
           {q.data.map((b) => (
             <BookingRow key={b.id} booking={b} showDate spaceName={look.spaceName(b.spaceId)} who={`${look.clubName(b.clubId)}, requested by ${look.userName(b.requestedBy)}`} />
           ))}
@@ -100,7 +100,7 @@ function ClubRequests({ title, clubIds, all = false }: { title: string; clubIds:
           {status || clubId ? 'Nothing matches these filters.' : when === 'upcoming' ? 'Requests from these clubs will appear here.' : 'Earlier requests will appear here.'}
         </Empty>
       ) : (
-        <ul className="border-b border-line">
+        <ul data-rows className="border-b border-line">
           {rows.map((b) => (
             <BookingRow
               key={b.id}

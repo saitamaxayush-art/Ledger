@@ -72,7 +72,7 @@ export default function Bookings() {
           {type || status || mine ? 'No bookings match these filters. Clear a filter to see more.' : 'Every space is free apart from timetabled lectures. Check free rooms to see them.'}
         </Empty>
       ) : (
-        <ul className="border-b border-line">
+        <ul data-rows className="border-b border-line">
           {q.data.map((b) => (
             <BookingRow
               key={b.id}

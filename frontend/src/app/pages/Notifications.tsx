@@ -90,7 +90,7 @@ export default function Notifications() {
           {show === 'unread' ? 'Nothing new since you last looked.' : 'When a letter needs you, or one of yours changes, it shows up here.'}
         </Empty>
       ) : (
-        <ul className="border-b border-line">
+        <ul data-rows className="border-b border-line">
           {list.map((n) => {
             const Icon = ICON[n.type] ?? Bell
             return (

@@ -130,6 +130,7 @@ export function createWorld(scene: THREE.Scene) {
   const ndc = new THREE.Vector2()
   let hovered: Part | null = null
   let hoveredRoom: RoomId | null = null
+  let lastSounded: Part | null = null
 
   const growable = (p: Part) => !!p.roomId || p.w <= 1.3
 
@@ -191,6 +192,11 @@ export function createWorld(scene: THREE.Scene) {
     fieldCentre.x = damp(fieldCentre.x, pointerOnGround.x, 6, dt)
     fieldCentre.z = damp(fieldCentre.z, pointerOnGround.z, 6, dt)
     s.overModel = hovered !== null
+    // A soft note each time the pointer moves onto a new object.
+    if (hovered !== lastSounded) {
+      lastSounded = hovered
+      if (hovered) s.onHoverPart(hovered.x, hovered.roomId ? 'room' : 'prop', hovered.roomId ?? null)
+    }
 
     // Room status for the day chapter, and the hall in the walk chapter.
     const dayStrength = ease(s.toDay) * (1 - ease(s.toFeatures))

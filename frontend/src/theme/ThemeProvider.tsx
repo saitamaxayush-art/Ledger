@@ -2,7 +2,7 @@
  * Light and dark themes for the app pages. It follows the system setting until the person
  * picks one, then remembers the pick. The landing page does not use this.
  */
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { storage } from '../api/storage'
 
 export type ThemeChoice = 'system' | 'light' | 'dark'
@@ -52,7 +52,8 @@ export function useTheme() {
 /** Wraps a page so it uses the chosen theme. Also themes the page scrollbar and form controls. */
 export function ThemeScope({ children, className = '' }: { children: ReactNode; className?: string }) {
   const { resolved } = useTheme()
-  useEffect(() => {
+  // Layout effect, so the page colours change inside the theme switch's transition.
+  useLayoutEffect(() => {
     const root = document.documentElement
     root.dataset.theme = resolved
     root.style.colorScheme = resolved

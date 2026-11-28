@@ -38,7 +38,7 @@ export default function Allocations() {
           ) : items.data.length === 0 ? (
             <Empty title="No items yet">Add items on the Spaces and items page.</Empty>
           ) : (
-            <ul className="border-b border-line">
+            <ul data-rows className="border-b border-line">
               {items.data.map((item) => {
                 const available = free.data.find((a) => a.itemId === item.id)?.available ?? item.totalQuantity
                 const used = item.totalQuantity - available
@@ -70,7 +70,7 @@ export default function Allocations() {
           ) : withItems.length === 0 ? (
             <Empty title="No items given out">No booking in this window asked for items.</Empty>
           ) : (
-            <ul className="border-b border-line">
+            <ul data-rows className="border-b border-line">
               {withItems.map((b) => (
                 <li key={b.id} className="border-t border-line py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">

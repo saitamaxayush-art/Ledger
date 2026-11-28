@@ -34,6 +34,8 @@ export const store = {
 
   /** Called by the scene when the room under the pointer changes. */
   onHoverRoom: (_id: RoomId | null) => {},
+  /** Called by the scene when the pointer moves onto a new object. x is its position across the campus. */
+  onHoverPart: (_x: number, _kind: 'room' | 'prop', _id: RoomId | null) => {},
   /** Called by the scene when the ring cursor should grow over a room. */
   overModel: false,
 }

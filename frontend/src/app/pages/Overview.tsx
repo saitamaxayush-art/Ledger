@@ -10,6 +10,7 @@ import { AvailabilityLabel } from '../../components/Status'
 import { LinkButton } from '../../components/LinkButton'
 import { DAY_END, fromMinutes, nowTime, toMinutes, today, formatLongDate } from '../../lib/time'
 import { LectureList } from './ExtraLecture'
+import { CampusToday } from './CampusToday'
 
 function greeting() {
   const h = Number(nowTime().slice(0, 2))
@@ -37,9 +38,9 @@ function FreeNow() {
       ) : free.length === 0 ? (
         <Empty title="Nothing is free right now">Every space is in use or held until at least {end}.</Empty>
       ) : (
-        <ul className="grid gap-px overflow-hidden rounded-[8px] border border-line bg-line sm:grid-cols-2">
+        <ul data-rows className="grid gap-px overflow-hidden rounded-[8px] border border-line bg-line sm:grid-cols-2">
           {free.slice(0, 6).map((a) => (
-            <li key={a.spaceId} className="flex items-center justify-between gap-3 bg-surface px-4 py-3">
+            <li key={a.spaceId} className="flex items-center justify-between gap-3 bg-surface px-4 py-3 transition-colors hover:bg-sunken">
               <div className="min-w-0">
                 <p className="truncate font-semibold">{look.spaceName(a.spaceId)}</p>
                 <p className="text-[13px] text-muted">Free until {a.freeUntil}</p>
@@ -66,7 +67,7 @@ function Waiting() {
       ) : q.data.length === 0 ? (
         <Empty title="No letters are waiting for you">When a club asks you to sign, the letter shows up here and in your notifications.</Empty>
       ) : (
-        <ul className="border-b border-line">
+        <ul data-rows className="border-b border-line">
           {q.data.map((b) => (
             <BookingRow key={b.id} booking={b} showDate spaceName={look.spaceName(b.spaceId)} who={look.clubName(b.clubId)} />
           ))}
@@ -91,7 +92,7 @@ function MyRequests() {
           Find a free room, fill in the event details, and your mentor gets the letter to sign.
         </Empty>
       ) : (
-        <ul className="border-b border-line">
+        <ul data-rows className="border-b border-line">
           {upcoming.map((b) => (
             <BookingRow key={b.id} booking={b} showDate spaceName={look.spaceName(b.spaceId)} who={look.clubName(b.clubId)} />
           ))}
@@ -117,12 +118,12 @@ function AdminSummary() {
       <ul className="grid gap-3 sm:grid-cols-2">
         {links.map((l) => (
           <li key={l.to}>
-            <Link to={l.to} className="group flex items-start justify-between rounded-[8px] border border-line bg-surface px-4 py-3.5 hover:border-line-strong">
+            <Link to={l.to} className="lift group flex items-start justify-between rounded-[8px] border border-line bg-surface px-4 py-3.5 hover:border-line-strong">
               <span>
                 <span className="block font-semibold">{l.label}</span>
                 <span className="text-sm text-muted">{l.note}</span>
               </span>
-              <ArrowUpRight size={18} className="text-muted group-hover:text-ink" aria-hidden="true" />
+              <ArrowUpRight size={18} className="text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" aria-hidden="true" />
             </Link>
           </li>
         ))}
@@ -139,7 +140,7 @@ export default function Overview() {
 
   return (
     <>
-      <header className="mb-10">
+      <header className="mb-8">
         <p className="text-sm text-muted">{formatLongDate(today())}</p>
         <h1 className="mt-1 font-serif text-[34px] leading-tight md:text-[42px]">
           {greeting()}, {user.name}
@@ -162,7 +163,11 @@ export default function Overview() {
         </div>
       </header>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-12 xl:grid-cols-2">
+      <div className="mb-12">
+        <CampusToday />
+      </div>
+
+      <div className="stagger-grid grid grid-cols-[minmax(0,1fr)] gap-12 xl:grid-cols-2">
         {canSign(user) && <Waiting />}
         {canRequest(user) && <MyRequests />}
         {canBookLecture(user) && (

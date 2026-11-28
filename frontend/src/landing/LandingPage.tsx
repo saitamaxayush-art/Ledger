@@ -10,7 +10,10 @@ import { LinkButton, buttonClass } from '../components/LinkButton'
 import { SignaturePad, type SignaturePadHandle } from '../components/SignaturePad'
 import { StatusMark } from '../components/StatusMark'
 import { TimeRuler } from '../components/TimeRuler'
+import { sound } from './sound'
+import { SoundToggle, useLandingSound } from './SoundToggle'
 import { DEMO_DAY, statusAt } from './demoDay'
+import '@fontsource-variable/bricolage-grotesque/wdth.css'
 import { FEATURES } from './features'
 import { LETTER_TEXT, WALK } from './letter'
 import type { RoomId } from './model/rooms'
@@ -80,7 +83,10 @@ export default function LandingPage() {
   const closeRef = useRef<HTMLElement>(null)
 
   const setHour = (h: number, byUser: boolean) => {
-    if (byUser) userChoseHour.current = true
+    if (byUser) {
+      userChoseHour.current = true
+      if (h !== store.hour) sound.step(h)
+    }
     store.hour = h
     store.hourChangedAt = performance.now() / 1000
     setHourState(h)
@@ -102,13 +108,23 @@ export default function LandingPage() {
     store.signatureVersion++
   }
 
+  useLandingSound()
+  const nightSounded = useRef(false)
+
   useEffect(() => {
     document.title = `${APP_NAME}: free rooms and signed permission at VIT Pune`
     resetStore()
     store.hour = 11
     store.onHoverRoom = setHoverRoom
+    store.onHoverPart = (x, kind, id) => {
+      // In the day chapter, free and booked rooms sound different.
+      const inDay = store.toDay > 0.5 && store.toFeatures < 0.5
+      const status = inDay && id && id in DEMO_DAY ? (statusAt(id, store.hour).free ? 'free' : 'booked') : null
+      sound.hover(x, kind, status)
+    }
     return () => {
       store.onHoverRoom = () => {}
+      store.onHoverPart = () => {}
       store.tooltip = null
       store.letterCard = null
       store.labels = []
@@ -148,7 +164,13 @@ export default function LandingPage() {
         }
         const w = store.walk
         const next = w < WALK.toMentor[1] ? 0 : w < WALK.toHod[1] ? 1 : w < WALK.booked[1] ? 2 : 3
+        // The lights coming on at the end get their own slow, warm swell.
+        if (store.toNight > 0.55 && !nightSounded.current) {
+          nightSounded.current = true
+          sound.nightfall()
+        } else if (store.toNight < 0.35) nightSounded.current = false
         if (next !== stageRef.current) {
+          if (next > stageRef.current) (next === 3 ? sound.booked() : next > 0 && sound.signed())
           stageRef.current = next
           setStage(next)
         }
@@ -164,7 +186,7 @@ export default function LandingPage() {
   // On narrow screens the HOD label sits higher, so it does not cover the mentor label.
   const stopLabel = (text: string, i: number) => (
     <p
-      className={`raised w-max -translate-x-1/2 -translate-y-[calc(100%+10px)] rounded-[6px] bg-surface px-3 py-1.5 font-serif text-[15px] md:px-4 md:py-2 md:text-[19px] ${i === 1 ? 'max-lg:-mt-10' : ''}`}
+      className={`raised w-max -translate-x-1/2 -translate-y-[calc(100%+10px)] rounded-[6px] bg-surface px-3 py-1.5 font-display font-medium [font-stretch:90%] text-[15px] md:px-4 md:py-2 md:text-[21px] ${i === 1 ? 'max-lg:-mt-10' : ''}`}
     >
       {text}
     </p>
@@ -184,13 +206,14 @@ export default function LandingPage() {
         {/* 1. Surface */}
         <section aria-labelledby="hero-title" className="relative h-svh min-h-[580px] overflow-hidden">
           {!live && <StillCover shot="surface" alt="A plaster surface with a campus model rising out of it" />}
-          <p className="absolute top-6 left-5 font-serif text-[28px] leading-none md:top-11 md:left-[6.6vw] md:text-[34px]">{APP_NAME}</p>
+          <Link to="/" onClick={() => window.scrollTo({ top: 0 })} className="absolute top-6 left-5 z-20 font-display text-[30px] leading-none font-bold [font-stretch:78%] tracking-[-0.04em] md:top-11 md:left-[6.6vw] md:text-[38px]">{APP_NAME}</Link>
+          <SoundToggle className="absolute top-5 right-5 z-20 md:top-10 md:right-[6.6vw]" />
           <div className="absolute inset-x-5 bottom-14 md:right-auto md:bottom-[11vh] md:left-[6.6vw] md:w-[min(720px,54vw)]">
             <div className="text-wash">
-              <h1 id="hero-title" className="font-serif text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.04] font-normal tracking-[-0.012em]">
+              <h1 id="hero-title" className="font-display text-[clamp(3rem,6.1vw,5.5rem)] leading-[0.98] font-semibold [font-stretch:80%] tracking-[-0.04em]">
                 Find a free room at VIT Pune and get it signed online
               </h1>
-              <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-muted md:text-lg">
+              <p className="mt-5 max-w-[36rem] text-lg leading-relaxed text-muted md:text-[21px]">
                 For clubs, faculty, HODs and admins. See what is free, who booked it, and sign permission letters from your screen.
               </p>
             </div>
@@ -205,8 +228,8 @@ export default function LandingPage() {
         <section ref={dayRef} aria-labelledby="day-title" className={live ? 'relative h-[230svh]' : 'relative'}>
           <div className={live ? 'sticky top-0 h-svh overflow-hidden' : 'relative flex min-h-svh flex-col'}>
             <div className="text-wash relative z-10 w-fit px-5 pt-7 md:px-[6.6vw] md:pt-14">
-              <h2 id="day-title" className="font-serif text-[clamp(2.1rem,3.4vw,3rem)] leading-tight">Move through the day</h2>
-              <p className="mt-2 text-[15px] text-muted md:text-lg">
+              <h2 id="day-title" className="font-display [font-stretch:84%] font-semibold tracking-[-0.03em] text-[clamp(2.4rem,4vw,3.6rem)] leading-[1.02]">Move through the day</h2>
+              <p className="mt-2 text-base text-muted md:text-[20px]">
                 {live
                   ? `Drag the time. Free rooms rise, booked rooms sink. ${finePointer ? 'Point at' : 'Tap'} a room for details.`
                   : 'Drag the time to see which rooms are free.'}
@@ -223,7 +246,7 @@ export default function LandingPage() {
               }`}
             >
               <TimeRuler hour={hour} compact={narrow} onChange={(h) => setHour(h, true)} />
-              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-[13px] md:text-sm">
+              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1.5 text-sm md:text-base">
                 <p className="flex items-center gap-2"><StatusMark status="free" />{freeCount} free{live ? ': raised, green base' : ''}</p>
                 <p className="flex items-center gap-2"><StatusMark status="booked" />{ids.length - freeCount} booked{live ? ': sunk, red edge' : ''}</p>
                 <p className="text-muted max-sm:w-full sm:ml-auto">Demo data</p>
@@ -250,8 +273,8 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <div className="text-wash max-w-[30rem]">
-                  <h3 className="font-serif text-[clamp(2rem,3.1vw,2.75rem)] leading-[1.08] tracking-[-0.01em]">{f.title}</h3>
-                  <p className="mt-3 font-serif text-[18px] leading-[1.5] md:text-[22px]">{f.text}</p>
+                  <h3 className="font-display [font-stretch:84%] font-semibold tracking-[-0.03em] text-[clamp(2.3rem,3.6vw,3.25rem)] leading-[1.02]">{f.title}</h3>
+                  <p className="mt-3 font-serif text-[20px] leading-[1.5] md:text-[25px]">{f.text}</p>
                 </div>
               </article>
             ))}
@@ -270,11 +293,11 @@ export default function LandingPage() {
             )}
             <div className="relative z-10 grid gap-5 px-5 pt-6 md:px-[6.6vw] md:pt-[8vh] lg:grid-cols-[minmax(0,380px)_minmax(0,500px)] lg:gap-[5vw]">
               <div className="text-wash">
-                <h2 id="walk-title" className="font-serif text-[clamp(2rem,3.4vw,3rem)] leading-[1.08]">Sign here instead of walking over</h2>
-                <p className="mt-3 text-[15px] leading-snug text-muted md:text-lg md:leading-relaxed">
+                <h2 id="walk-title" className="font-display [font-stretch:84%] font-semibold tracking-[-0.03em] text-[clamp(2.3rem,4vw,3.6rem)] leading-[1.02]">Sign here instead of walking over</h2>
+                <p className="mt-3 text-base leading-snug text-muted md:text-[20px] md:leading-relaxed">
                   Draw on the line, or press Sign for me. The letter goes to the mentor, to the HOD if needed, and then the hall is booked.
                 </p>
-                <p className="mt-3 text-xs text-muted md:mt-4 md:text-sm">Your drawing stays in this browser. It is not saved or sent.</p>
+                <p className="mt-3 text-[13px] text-muted md:mt-4 md:text-[15px]">Your drawing stays in this browser. It is not saved or sent.</p>
               </div>
               <div className="w-full max-w-[500px]">
                 <div
@@ -287,8 +310,8 @@ export default function LandingPage() {
                     Demo
                   </p>
                   <p className="font-sans text-xs font-semibold text-muted">{LETTER_TEXT.notice}</p>
-                  <p className="mt-2 text-[15px] font-semibold md:mt-3 md:text-[18px]">{LETTER_TEXT.subject}</p>
-                  <p className="mt-1.5 text-[14px] leading-relaxed md:mt-2 md:text-[16px]">{LETTER_TEXT.body}</p>
+                  <p className="mt-2 text-base font-semibold md:mt-3 md:text-[20px]">{LETTER_TEXT.subject}</p>
+                  <p className="mt-1.5 text-[15px] leading-relaxed md:mt-2 md:text-[18px]">{LETTER_TEXT.body}</p>
                   <div className="relative mt-2 h-16 border-b border-text/35 md:h-20">
                     <SignaturePad ref={pad} label="Signature line. Draw your signature here." onSigned={onSigned} />
                     {!signed && <p className="pointer-events-none absolute bottom-1.5 left-0 font-sans text-xs text-muted">Sign here</p>}
@@ -316,14 +339,14 @@ export default function LandingPage() {
             </>
           )}
           <div className="night-fade relative z-10 flex flex-1 flex-col items-center px-5 pt-20 text-center md:pt-28">
-            <h2 id="close-title" className="max-w-[900px] font-serif text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.08]">
+            <h2 id="close-title" className="max-w-[900px] font-display [font-stretch:84%] font-semibold tracking-[-0.03em] text-[clamp(2.6rem,5vw,4.5rem)] leading-[1.02]">
               Check a room before you walk to it
             </h2>
             <div className="mt-8">
               <LinkButton to="/login" tone="night">Sign in</LinkButton>
             </div>
           </div>
-          <footer className="night-fade relative z-10 flex flex-col items-center gap-3 px-5 pb-6 text-center text-sm md:flex-row md:justify-between md:px-[6.6vw] md:pb-9 md:text-left">
+          <footer className="night-fade relative z-10 flex flex-col items-center gap-3 px-5 pb-6 text-center text-[15px] md:flex-row md:justify-between md:px-[6.6vw] md:pb-9 md:text-left">
             <p>{APP_NAME}. {DISCLAIMER}</p>
             <nav aria-label="Legal" className="flex gap-6">
               <Link to="/privacy" className="underline underline-offset-4">Privacy</Link>

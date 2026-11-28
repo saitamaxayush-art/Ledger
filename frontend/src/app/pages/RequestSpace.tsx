@@ -189,7 +189,7 @@ export default function RequestSpace() {
             <legend className="mb-1 font-serif text-[22px]">Items</legend>
             <p className="mb-4 text-sm text-muted">Optional. Numbers show how many are free for the time you chose.</p>
             {errors.items && <p className="mb-3 text-sm font-medium text-booked">{errors.items}</p>}
-            <ul className="border-b border-line">
+            <ul data-rows className="border-b border-line">
               {items.data.map((item) => {
                 const free = freeOf(item.id)
                 const n = qty[item.id] ?? 0

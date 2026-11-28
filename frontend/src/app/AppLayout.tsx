@@ -2,14 +2,15 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import {
-  Bell, BookOpen, Boxes, Building2, CalendarDays, DoorOpen, FilePlus2, FileSignature, History, LayoutGrid, LogOut, Menu, Monitor, Moon, Sun, Table2, X,
+  Bell, BookOpen, Boxes, Building2, CalendarDays, DoorOpen, FilePlus2, FileSignature, History, LayoutGrid, LogOut, Menu, Table2, X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { APP_NAME, DISCLAIMER } from '../config'
 import { useAuth, useUser } from '../auth/AuthProvider'
 import { canBookLecture, canRequest, isAdmin, roleLine, seesRequests } from '../auth/roles'
 import { useNotifications } from '../hooks/queries'
-import { ThemeScope, useTheme, type ThemeChoice } from '../theme/ThemeProvider'
+import { ThemeScope } from '../theme/ThemeProvider'
+import { ThemeToggle } from '../theme/ThemeToggle'
 import type { User } from '../api/types'
 import { DemoControls } from './DemoControls'
 
@@ -83,41 +84,11 @@ function Nav({ user, unread }: { user: User; unread: number }) {
   )
 }
 
-const THEMES: { value: ThemeChoice; label: string; icon: LucideIcon }[] = [
-  { value: 'system', label: 'System', icon: Monitor },
-  { value: 'light', label: 'Light', icon: Sun },
-  { value: 'dark', label: 'Dark', icon: Moon },
-]
-
-function ThemeSwitch() {
-  const { choice, setChoice } = useTheme()
-  return (
-    <fieldset>
-      <legend className="mb-1.5 text-[13px] text-muted">Theme</legend>
-      <div className="grid grid-cols-3 gap-1 rounded-[6px] border border-line p-1">
-        {THEMES.map((t) => (
-          <label
-            key={t.value}
-            className={`flex cursor-pointer flex-col items-center gap-0.5 rounded-[4px] py-1.5 text-xs has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ink ${
-              choice === t.value ? 'bg-surface font-semibold text-text' : 'text-muted hover:text-text'
-            }`}
-          >
-            <input type="radio" name="theme" value={t.value} checked={choice === t.value} onChange={() => setChoice(t.value)} className="sr-only" />
-            <t.icon size={15} aria-hidden="true" />
-            {t.label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
-
 function SidebarFoot({ user }: { user: User }) {
   const { logout } = useAuth()
   return (
     <div className="space-y-4">
       <DemoControls />
-      <ThemeSwitch />
       <div className="flex items-center gap-3 border-t border-line pt-4">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{user.name}</p>
@@ -133,7 +104,7 @@ function SidebarFoot({ user }: { user: User }) {
 
 function Brand() {
   return (
-    <Link to="/app" className="font-serif text-[28px] leading-none">
+    <Link to="/" className="font-serif text-[28px] leading-none" title="Go to the home page">
       {APP_NAME}
     </Link>
   )
@@ -206,10 +177,13 @@ export function AppLayout() {
             <Menu size={22} aria-hidden="true" />
           </button>
           <Brand />
+          <div className="flex items-center gap-1">
+          <ThemeToggle className="scale-90" />
           <Link to="/app/notifications" className="relative -mr-2 rounded-[6px] p-2 hover:bg-text/[0.06]" aria-label={`Notifications, ${unread} unread`}>
             <Bell size={21} aria-hidden="true" />
             {unread > 0 && <span className="absolute top-1 right-1 min-w-4 rounded-[3px] bg-ink px-1 text-center text-[11px] leading-4 font-semibold text-on-ink">{unread}</span>}
           </Link>
+          </div>
         </header>
         <MobileMenu open={menu} onClose={() => setMenu(false)}>
           <div className="flex-1">
@@ -221,8 +195,15 @@ export function AppLayout() {
         </MobileMenu>
 
         <div className="flex min-w-0 flex-col">
-          <main id="main" ref={main} tabIndex={-1} className="mx-auto w-full max-w-[76rem] flex-1 px-4 py-8 outline-none sm:px-6 md:py-12 lg:px-10">
-            <Outlet />
+          <div className="no-print hidden items-center justify-end gap-3 px-10 pt-6 lg:flex">
+            <span className="text-[13px] text-muted">Theme</span>
+            <ThemeToggle />
+          </div>
+          <main id="main" ref={main} tabIndex={-1} className="mx-auto w-full max-w-[76rem] flex-1 px-4 py-8 outline-none sm:px-6 md:py-12 lg:px-10 lg:pt-4">
+            {/* Keyed by address, so each page plays its short entrance once when opened. */}
+            <div key={location.pathname} className="stagger">
+              <Outlet />
+            </div>
           </main>
           <footer className="no-print flex flex-col gap-2 border-t border-line px-4 py-5 text-[13px] text-muted sm:px-6 md:flex-row md:justify-between lg:px-10">
             <p>
