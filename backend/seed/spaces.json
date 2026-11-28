@@ -1,0 +1,14 @@
+[
+  { "id": "s-a101", "name": "Classroom A101", "type": "CLASSROOM", "building": "Building A", "floor": 1, "capacity": 60 },
+  { "id": "s-a102", "name": "Classroom A102", "type": "CLASSROOM", "building": "Building A", "floor": 1, "capacity": 60 },
+  { "id": "s-a201", "name": "Classroom A201", "type": "CLASSROOM", "building": "Building A", "floor": 2, "capacity": 72 },
+  { "id": "s-a202", "name": "Classroom A202", "type": "CLASSROOM", "building": "Building A", "floor": 2, "capacity": 72 },
+  { "id": "s-b101", "name": "Classroom B101", "type": "CLASSROOM", "building": "Building B", "floor": 1, "capacity": 48 },
+  { "id": "s-b102", "name": "Classroom B102", "type": "CLASSROOM", "building": "Building B", "floor": 1, "capacity": 48 },
+  { "id": "s-b201", "name": "Classroom B201", "type": "CLASSROOM", "building": "Building B", "floor": 2, "capacity": 60 },
+  { "id": "s-b202", "name": "Classroom B202", "type": "CLASSROOM", "building": "Building B", "floor": 2, "capacity": 60 },
+  { "id": "s-hall1", "name": "Seminar Hall 1", "type": "HALL", "building": "Building A", "floor": 0, "capacity": 220 },
+  { "id": "s-hall2", "name": "Seminar Hall 2", "type": "HALL", "building": "Building B", "floor": 3, "capacity": 140 },
+  { "id": "s-lawn", "name": "Open Area (lawn)", "type": "OPEN_AREA", "building": "Central lawn", "floor": 0, "capacity": 400 },
+  { "id": "s-court", "name": "Open Area (courtyard)", "type": "OPEN_AREA", "building": "Building B", "floor": 0, "capacity": 150 }
+]

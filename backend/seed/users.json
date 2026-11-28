@@ -1,0 +1,127 @@
+[
+    {
+        "clubIds":  [],
+        "id":  "u-student",
+        "username":  "student",
+        "mentorOfClubIds":  [],
+        "name":  "Demo Student",
+        "passwordHash":  "a1b2c3d4e5f60718293a4b5c6d7e8f90$a91a42852fda629bf41890a5d9c539d0023c30448cf8bd8a83413b41d6973b82",
+        "role":  "STUDENT",
+        "department":  "Department A",
+        "approved":  true
+    },
+    {
+        "clubIds":  [
+                        "club-coding",
+                        "club-music"
+                    ],
+        "id":  "u-member",
+        "username":  "member",
+        "mentorOfClubIds":  [
+
+                            ],
+        "name":  "Demo Club Member",
+        "passwordHash":  "a1b2c3d4e5f60718293a4b5c6d7e8f90$a91a42852fda629bf41890a5d9c539d0023c30448cf8bd8a83413b41d6973b82",
+        "role":  "CLUB_MEMBER",
+        "department":  "Department A"
+    },
+    {
+        "clubIds":  [
+                        "club-robotics"
+                    ],
+        "id":  "u-member2",
+        "username":  "member2",
+        "mentorOfClubIds":  [
+
+                            ],
+        "name":  "Demo Club Member Two",
+        "passwordHash":  "11223344556677889900aabbccddeeff$c190f1fbadaf6baca45d20452e3519ddaddc9aca17423a1c9e8eb6cd8d92bee8",
+        "role":  "CLUB_MEMBER",
+        "department":  "Department B"
+    },
+    {
+        "clubIds":  [
+
+                    ],
+        "id":  "u-mentor",
+        "username":  "mentor",
+        "mentorOfClubIds":  [
+                                "club-coding",
+                                "club-music"
+                            ],
+        "name":  "Demo Mentor",
+        "passwordHash":  "f0e1d2c3b4a5968778695a4b3c2d1e0f$3329f49fb153069dca575caad857c6b504a6bb835bae5b05b055610b4f96845e",
+        "role":  "FACULTY",
+        "department":  "Department A"
+    },
+    {
+        "clubIds":  [
+
+                    ],
+        "id":  "u-mentor2",
+        "username":  "mentor2",
+        "mentorOfClubIds":  [
+                                "club-robotics"
+                            ],
+        "name":  "Demo Mentor Two",
+        "passwordHash":  "0f1e2d3c4b5a69788796a5b4c3d2e1f0$db04448eb2d655c0d5e612e9a70dd2e855c84fc4d4e0f1707c29f4f2fcea5fc8",
+        "role":  "FACULTY",
+        "department":  "Department B"
+    },
+    {
+        "clubIds":  [
+
+                    ],
+        "id":  "u-faculty",
+        "username":  "faculty",
+        "mentorOfClubIds":  [
+
+                            ],
+        "name":  "Demo Faculty",
+        "passwordHash":  "deadbeefcafebabe1234567890abcdef$39df5ce20502427d187318ff94e99e49ae86258881a0ececcd7ef094ec0a2735",
+        "role":  "FACULTY",
+        "department":  "Department A"
+    },
+    {
+        "clubIds":  [
+
+                    ],
+        "id":  "u-hod",
+        "username":  "hod",
+        "mentorOfClubIds":  [
+
+                            ],
+        "name":  "Demo HOD",
+        "passwordHash":  "99887766554433221100ffeeddccbbaa$6dc49a44f873bf1c434f00e95a40618149c3bd1a68b4f190f36f209d308b917a",
+        "role":  "HOD",
+        "department":  "Department A"
+    },
+    {
+        "clubIds":  [
+
+                    ],
+        "id":  "u-hod2",
+        "username":  "hod2",
+        "mentorOfClubIds":  [
+
+                            ],
+        "name":  "Demo HOD Two",
+        "passwordHash":  "abcdef0123456789fedcba9876543210$17aff10eb636063b789459df4abcdf00813a2657e7593d43f452852b76d67b03",
+        "role":  "HOD",
+        "department":  "Department B"
+    },
+    {
+        "clubIds":  [
+
+                    ],
+        "id":  "u-admin",
+        "username":  "admin",
+        "mentorOfClubIds":  [
+
+                            ],
+        "name":  "Demo Admin",
+        "passwordHash":  "5566778899aabbccddeeff0011223344$6dffd62817dbdb45bcbf6aa31cf19b4b30d234e8fa2a1d3ff25401bb8d87a3a1",
+        "role":  "ADMIN",
+        "department":  "Administration"
+    }
+]

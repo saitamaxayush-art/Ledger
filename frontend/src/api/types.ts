@@ -4,7 +4,7 @@
  * and timestamps are ISO 8601.
  */
 
-export type Role = 'CLUB_MEMBER' | 'FACULTY' | 'HOD' | 'ADMIN'
+export type Role = 'STUDENT' | 'CLUB_MEMBER' | 'FACULTY' | 'HOD' | 'ADMIN'
 export type SpaceType = 'CLASSROOM' | 'HALL' | 'OPEN_AREA'
 export type BookingType = 'EVENT' | 'EXTRA_LECTURE'
 export type BookingStatus = 'PENDING_MENTOR' | 'PENDING_HOD' | 'APPROVED' | 'REJECTED' | 'CANCELLED'
@@ -24,6 +24,7 @@ export interface User {
   department: string
   clubIds: string[]
   mentorOfClubIds: string[]
+  approved?: boolean
 }
 
 export interface Club {
@@ -69,6 +70,8 @@ export interface Booking {
   items: ItemRequest[]
   letterId?: string
   rejectionReason?: string
+  isPaid?: boolean
+  ticketPrice?: number
   createdAt: string
 }
 
@@ -157,7 +160,77 @@ export interface HistoryEntry {
 /* Request bodies */
 
 export type LoginBody = { username: string; password: string }
+export type RegisterBody = {
+  username: string
+  password: string
+  name: string
+  role: Role
+  department: string
+  clubIds?: string[]
+  mentorOfClubIds?: string[]
+}
 export type LoginResult = { token: string; user: User }
+export type RegisterResult = { token?: string; user: User; pendingApproval?: boolean }
+
+export interface UpcomingEvent {
+  bookingId: string
+  title: string
+  date: string
+  dayOfWeek: string
+  startTime: string
+  endTime: string
+  spaceId: string
+  spaceName: string
+  building: string
+  clubId: string
+  clubName: string
+  capacity: number
+  isPaid: boolean
+  ticketPrice: number
+  registeredCount: number
+  registeredByMe: boolean
+  registrationId?: string
+  registrationStatus?: 'CONFIRMED' | 'REFUND_REQUESTED' | 'REFUNDED'
+  ticketCode?: string
+}
+
+export interface RefundRequest {
+  registrationId: string
+  bookingId: string
+  eventTitle: string
+  eventDate: string
+  clubName: string
+  ticketCode: string
+  ticketPrice: number
+  studentId: string
+  studentName: string
+  createdAt: string
+}
+
+export interface ClubEventAttendee {
+  registrationId: string
+  studentName: string
+  ticketCode: string
+  status: 'CONFIRMED' | 'REFUND_REQUESTED' | 'REFUNDED'
+}
+
+export interface ClubEventStat {
+  bookingId: string
+  title: string
+  date: string
+  dayOfWeek: string
+  startTime: string
+  endTime: string
+  spaceName: string
+  clubName: string
+  isPaid: boolean
+  ticketPrice: number
+  capacity: number
+  bookedCount: number
+  refundRequestedCount: number
+  refundedCount: number
+  attendees: ClubEventAttendee[]
+}
 
 export type SlotQuery = { date: string; start: string; end: string }
 export type AvailabilityQuery = SlotQuery & { type?: SpaceType }
@@ -183,6 +256,8 @@ export type EventBookingBody = {
   startTime: string
   endTime: string
   items: ItemRequest[]
+  isPaid?: boolean
+  ticketPrice?: number
 }
 export type EventBookingResult = { booking: Booking; letter: Letter }
 

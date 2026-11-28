@@ -7,7 +7,7 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { APP_NAME, DISCLAIMER } from '../config'
 import { useAuth, useUser } from '../auth/AuthProvider'
-import { canBookLecture, canRequest, isAdmin, roleLine, seesRequests } from '../auth/roles'
+import { canBookLecture, canRequest, isAdmin, isStudent, notStudent, roleLine, seesRequests } from '../auth/roles'
 import { useNotifications } from '../hooks/queries'
 import { ThemeScope } from '../theme/ThemeProvider'
 import { ThemeToggle } from '../theme/ThemeToggle'
@@ -19,14 +19,15 @@ type NavItem = { to: string; label: string; icon: LucideIcon; show?: (u: User) =
 const NAV: { heading?: string; items: NavItem[] }[] = [
   {
     items: [
-      { to: '/app', label: 'Overview', icon: LayoutGrid, end: true },
-      { to: '/app/availability', label: 'Free rooms', icon: DoorOpen },
-      { to: '/app/bookings', label: 'Bookings', icon: CalendarDays },
+      { to: '/app', label: 'Upcoming events', icon: CalendarDays, show: isStudent, end: true },
+      { to: '/app', label: 'Overview', icon: LayoutGrid, show: notStudent, end: true },
+      { to: '/app/availability', label: 'Free rooms', icon: DoorOpen, show: notStudent },
+      { to: '/app/bookings', label: 'Bookings', icon: CalendarDays, show: notStudent },
       { to: '/app/request', label: 'Request a space', icon: FilePlus2, show: canRequest },
       { to: '/app/requests', label: 'Letters', icon: FileSignature, show: seesRequests },
       { to: '/app/extra-lecture', label: 'Extra lecture', icon: BookOpen, show: canBookLecture },
       { to: '/app/notifications', label: 'Notifications', icon: Bell, badge: 'unread' },
-      { to: '/app/history', label: 'History', icon: History },
+      { to: '/app/history', label: 'History', icon: History, show: notStudent },
     ],
   },
   {

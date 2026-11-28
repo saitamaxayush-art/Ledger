@@ -2,7 +2,7 @@
 import { useState, type FormEvent } from 'react'
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { errorMessage, isApiError, type Item, type Space, type SpaceType } from '../../../api'
-import { useDeleteItem, useDeleteSpace, useItems, useSaveItem, useSaveSpace, useSpaces } from '../../../hooks/queries'
+import { useApproveUser, useDeleteItem, useDeleteSpace, useItems, usePendingUsers, useRejectUser, useSaveItem, useSaveSpace, useSpaces } from '../../../hooks/queries'
 import { Button, Dialog, Empty, ErrorState, Field, FormAlert, Loading, PageHeader, Section, useTitle } from '../../../components/ui'
 import { useToast } from '../../../components/Toast'
 import { SPACE_TYPE_LABEL } from '../Availability'
@@ -301,11 +301,64 @@ function Items() {
   )
 }
 
+function PendingAccounts() {
+  const q = usePendingUsers()
+  const approve = useApproveUser()
+  const reject = useRejectUser()
+  const toast = useToast()
+
+  if (q.isPending || q.isError || q.data.length === 0) return null
+
+  return (
+    <Section title="Pending account approvals" className="mb-10">
+      <ul data-rows className="border-b border-line">
+        {q.data.map((u) => (
+          <li key={u.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-3">
+            <div>
+              <p className="font-semibold">{u.name}</p>
+              <p className="text-[13px] text-muted">
+                {u.role} · {u.department}
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                tone="line"
+                disabled={approve.isPending || reject.isPending}
+                onClick={() =>
+                  reject.mutate(u.id, {
+                    onSuccess: () => toast(`Rejected ${u.name}.`),
+                  })
+                }
+              >
+                Reject
+              </Button>
+              <Button
+                size="sm"
+                busy={approve.isPending}
+                disabled={approve.isPending || reject.isPending}
+                onClick={() =>
+                  approve.mutate(u.id, {
+                    onSuccess: () => toast(`Approved ${u.name}.`),
+                  })
+                }
+              >
+                Approve
+              </Button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
 export default function Resources() {
   useTitle('Spaces and items')
   return (
     <>
       <PageHeader title="Spaces and items" intro="The rooms people can book and the items clubs can ask for. A space or item in use by upcoming bookings cannot be deleted." />
+      <PendingAccounts />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-12 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Spaces />
         <Items />

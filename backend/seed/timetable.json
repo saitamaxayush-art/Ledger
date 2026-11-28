@@ -1,0 +1,392 @@
+﻿[
+    {
+        "startTime":  "09:00",
+        "subject":  "Data Structures",
+        "spaceId":  "s-a101",
+        "id":  "t-mon-0",
+        "className":  "SY Class A",
+        "endTime":  "10:00",
+        "facultyId":  "u-faculty",
+        "day":  "MON"
+    },
+    {
+        "startTime":  "11:15",
+        "subject":  "Operating Systems",
+        "spaceId":  "s-a102",
+        "id":  "t-mon-2",
+        "className":  "TY Class A",
+        "endTime":  "12:15",
+        "facultyId":  "u-hod",
+        "day":  "MON"
+    },
+    {
+        "startTime":  "13:00",
+        "subject":  "Programming Lab",
+        "spaceId":  "s-a201",
+        "id":  "t-mon-3",
+        "className":  "SY Class B",
+        "endTime":  "15:00",
+        "facultyId":  "u-faculty",
+        "day":  "MON"
+    },
+    {
+        "startTime":  "09:00",
+        "subject":  "Engineering Drawing",
+        "spaceId":  "s-b101",
+        "id":  "t-mon-4",
+        "className":  "FY Class C",
+        "endTime":  "11:00",
+        "facultyId":  "u-mentor2",
+        "day":  "MON"
+    },
+    {
+        "startTime":  "14:00",
+        "subject":  "Thermodynamics",
+        "spaceId":  "s-b102",
+        "id":  "t-mon-5",
+        "className":  "TY Class B",
+        "endTime":  "15:00",
+        "facultyId":  "u-hod2",
+        "day":  "MON"
+    },
+    {
+        "startTime":  "15:15",
+        "subject":  "Discrete Mathematics",
+        "spaceId":  "s-a202",
+        "id":  "t-mon-6",
+        "className":  "SY Class A",
+        "endTime":  "16:15",
+        "facultyId":  "u-faculty",
+        "day":  "MON"
+    },
+    {
+        "startTime":  "10:00",
+        "subject":  "Machine Design",
+        "spaceId":  "s-b201",
+        "id":  "t-mon-7",
+        "className":  "TY Class C",
+        "endTime":  "12:00",
+        "facultyId":  "u-mentor2",
+        "day":  "MON"
+    },
+    {
+        "startTime":  "09:00",
+        "subject":  "Data Structures",
+        "spaceId":  "s-a101",
+        "id":  "t-tue-0",
+        "className":  "SY Class A",
+        "endTime":  "10:00",
+        "facultyId":  "u-faculty",
+        "day":  "TUE"
+    },
+    {
+        "startTime":  "10:00",
+        "subject":  "Object Oriented Programming",
+        "spaceId":  "s-a101",
+        "id":  "t-tue-1",
+        "className":  "SY Class A",
+        "endTime":  "11:00",
+        "facultyId":  "u-mentor",
+        "day":  "TUE"
+    },
+    {
+        "startTime":  "13:00",
+        "subject":  "Programming Lab",
+        "spaceId":  "s-a201",
+        "id":  "t-tue-3",
+        "className":  "SY Class B",
+        "endTime":  "15:00",
+        "facultyId":  "u-faculty",
+        "day":  "TUE"
+    },
+    {
+        "startTime":  "09:00",
+        "subject":  "Engineering Drawing",
+        "spaceId":  "s-b101",
+        "id":  "t-tue-4",
+        "className":  "FY Class C",
+        "endTime":  "11:00",
+        "facultyId":  "u-mentor2",
+        "day":  "TUE"
+    },
+    {
+        "startTime":  "14:00",
+        "subject":  "Thermodynamics",
+        "spaceId":  "s-b102",
+        "id":  "t-tue-5",
+        "className":  "TY Class B",
+        "endTime":  "15:00",
+        "facultyId":  "u-hod2",
+        "day":  "TUE"
+    },
+    {
+        "startTime":  "15:15",
+        "subject":  "Discrete Mathematics",
+        "spaceId":  "s-a202",
+        "id":  "t-tue-6",
+        "className":  "SY Class A",
+        "endTime":  "16:15",
+        "facultyId":  "u-faculty",
+        "day":  "TUE"
+    },
+    {
+        "startTime":  "10:00",
+        "subject":  "Machine Design",
+        "spaceId":  "s-b201",
+        "id":  "t-tue-7",
+        "className":  "TY Class C",
+        "endTime":  "12:00",
+        "facultyId":  "u-mentor2",
+        "day":  "TUE"
+    },
+    {
+        "startTime":  "09:00",
+        "subject":  "Data Structures",
+        "spaceId":  "s-a101",
+        "id":  "t-wed-0",
+        "className":  "SY Class A",
+        "endTime":  "10:00",
+        "facultyId":  "u-faculty",
+        "day":  "WED"
+    },
+    {
+        "startTime":  "10:00",
+        "subject":  "Object Oriented Programming",
+        "spaceId":  "s-a101",
+        "id":  "t-wed-1",
+        "className":  "SY Class A",
+        "endTime":  "11:00",
+        "facultyId":  "u-mentor",
+        "day":  "WED"
+    },
+    {
+        "startTime":  "11:15",
+        "subject":  "Operating Systems",
+        "spaceId":  "s-a102",
+        "id":  "t-wed-2",
+        "className":  "TY Class A",
+        "endTime":  "12:15",
+        "facultyId":  "u-hod",
+        "day":  "WED"
+    },
+    {
+        "startTime":  "09:00",
+        "subject":  "Engineering Drawing",
+        "spaceId":  "s-b101",
+        "id":  "t-wed-4",
+        "className":  "FY Class C",
+        "endTime":  "11:00",
+        "facultyId":  "u-mentor2",
+        "day":  "WED"
+    },
+    {
+        "startTime":  "14:00",
+        "subject":  "Thermodynamics",
+        "spaceId":  "s-b102",
+        "id":  "t-wed-5",
+        "className":  "TY Class B",
+        "endTime":  "15:00",
+        "facultyId":  "u-hod2",
+        "day":  "WED"
+    },
+    {
+        "startTime":  "15:15",
+        "subject":  "Discrete Mathematics",
+        "spaceId":  "s-a202",
+        "id":  "t-wed-6",
+        "className":  "SY Class A",
+        "endTime":  "16:15",
+        "facultyId":  "u-faculty",
+        "day":  "WED"
+    },
+    {
+        "startTime":  "10:00",
+        "subject":  "Machine Design",
+        "spaceId":  "s-b201",
+        "id":  "t-wed-7",
+        "className":  "TY Class C",
+        "endTime":  "12:00",
+        "facultyId":  "u-mentor2",
+        "day":  "WED"
+    },
+    {
+        "startTime":  "09:00",
+        "subject":  "Data Structures",
+        "spaceId":  "s-a101",
+        "id":  "t-thu-0",
+        "className":  "SY Class A",
+        "endTime":  "10:00",
+        "facultyId":  "u-faculty",
+        "day":  "THU"
+    },
+    {
+        "startTime":  "10:00",
+        "subject":  "Object Oriented Programming",
+        "spaceId":  "s-a101",
+        "id":  "t-thu-1",
+        "className":  "SY Class A",
+        "endTime":  "11:00",
+        "facultyId":  "u-mentor",
+        "day":  "THU"
+    },
+    {
+        "startTime":  "11:15",
+        "subject":  "Operating Systems",
+        "spaceId":  "s-a102",
+        "id":  "t-thu-2",
+        "className":  "TY Class A",
+        "endTime":  "12:15",
+        "facultyId":  "u-hod",
+        "day":  "THU"
+    },
+    {
+        "startTime":  "13:00",
+        "subject":  "Programming Lab",
+        "spaceId":  "s-a201",
+        "id":  "t-thu-3",
+        "className":  "SY Class B",
+        "endTime":  "15:00",
+        "facultyId":  "u-faculty",
+        "day":  "THU"
+    },
+    {
+        "startTime":  "14:00",
+        "subject":  "Thermodynamics",
+        "spaceId":  "s-b102",
+        "id":  "t-thu-5",
+        "className":  "TY Class B",
+        "endTime":  "15:00",
+        "facultyId":  "u-hod2",
+        "day":  "THU"
+    },
+    {
+        "startTime":  "15:15",
+        "subject":  "Discrete Mathematics",
+        "spaceId":  "s-a202",
+        "id":  "t-thu-6",
+        "className":  "SY Class A",
+        "endTime":  "16:15",
+        "facultyId":  "u-faculty",
+        "day":  "THU"
+    },
+    {
+        "startTime":  "10:00",
+        "subject":  "Machine Design",
+        "spaceId":  "s-b201",
+        "id":  "t-thu-7",
+        "className":  "TY Class C",
+        "endTime":  "12:00",
+        "facultyId":  "u-mentor2",
+        "day":  "THU"
+    },
+    {
+        "startTime":  "09:00",
+        "subject":  "Data Structures",
+        "spaceId":  "s-a101",
+        "id":  "t-fri-0",
+        "className":  "SY Class A",
+        "endTime":  "10:00",
+        "facultyId":  "u-faculty",
+        "day":  "FRI"
+    },
+    {
+        "startTime":  "10:00",
+        "subject":  "Object Oriented Programming",
+        "spaceId":  "s-a101",
+        "id":  "t-fri-1",
+        "className":  "SY Class A",
+        "endTime":  "11:00",
+        "facultyId":  "u-mentor",
+        "day":  "FRI"
+    },
+    {
+        "startTime":  "11:15",
+        "subject":  "Operating Systems",
+        "spaceId":  "s-a102",
+        "id":  "t-fri-2",
+        "className":  "TY Class A",
+        "endTime":  "12:15",
+        "facultyId":  "u-hod",
+        "day":  "FRI"
+    },
+    {
+        "startTime":  "13:00",
+        "subject":  "Programming Lab",
+        "spaceId":  "s-a201",
+        "id":  "t-fri-3",
+        "className":  "SY Class B",
+        "endTime":  "15:00",
+        "facultyId":  "u-faculty",
+        "day":  "FRI"
+    },
+    {
+        "startTime":  "09:00",
+        "subject":  "Engineering Drawing",
+        "spaceId":  "s-b101",
+        "id":  "t-fri-4",
+        "className":  "FY Class C",
+        "endTime":  "11:00",
+        "facultyId":  "u-mentor2",
+        "day":  "FRI"
+    },
+    {
+        "startTime":  "15:15",
+        "subject":  "Discrete Mathematics",
+        "spaceId":  "s-a202",
+        "id":  "t-fri-6",
+        "className":  "SY Class A",
+        "endTime":  "16:15",
+        "facultyId":  "u-faculty",
+        "day":  "FRI"
+    },
+    {
+        "startTime":  "10:00",
+        "subject":  "Machine Design",
+        "spaceId":  "s-b201",
+        "id":  "t-fri-7",
+        "className":  "TY Class C",
+        "endTime":  "12:00",
+        "facultyId":  "u-mentor2",
+        "day":  "FRI"
+    },
+    {
+        "startTime":  "09:00",
+        "subject":  "Data Structures",
+        "spaceId":  "s-a101",
+        "id":  "t-sat-0",
+        "className":  "SY Class A",
+        "endTime":  "10:00",
+        "facultyId":  "u-faculty",
+        "day":  "SAT"
+    },
+    {
+        "startTime":  "10:00",
+        "subject":  "Object Oriented Programming",
+        "spaceId":  "s-a101",
+        "id":  "t-sat-1",
+        "className":  "SY Class A",
+        "endTime":  "11:00",
+        "facultyId":  "u-mentor",
+        "day":  "SAT"
+    },
+    {
+        "startTime":  "11:15",
+        "subject":  "Operating Systems",
+        "spaceId":  "s-a102",
+        "id":  "t-sat-2",
+        "className":  "TY Class A",
+        "endTime":  "12:15",
+        "facultyId":  "u-hod",
+        "day":  "SAT"
+    },
+    {
+        "startTime":  "13:00",
+        "subject":  "Programming Lab",
+        "spaceId":  "s-a201",
+        "id":  "t-sat-3",
+        "className":  "SY Class B",
+        "endTime":  "15:00",
+        "facultyId":  "u-faculty",
+        "day":  "SAT"
+    }
+]

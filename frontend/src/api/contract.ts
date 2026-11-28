@@ -3,9 +3,13 @@ import type * as T from './types'
 
 export interface Api {
   login(body: T.LoginBody): Promise<T.LoginResult>
+  register(body: T.RegisterBody): Promise<T.RegisterResult>
   me(): Promise<T.User>
 
   users(): Promise<T.User[]>
+  pendingUsers(): Promise<T.User[]>
+  approveUser(id: string): Promise<T.User>
+  rejectUser(id: string): Promise<{ id: string }>
   clubs(): Promise<T.Club[]>
 
   spaces(): Promise<T.Space[]>
@@ -37,6 +41,14 @@ export interface Api {
 
   notifications(): Promise<T.Notification[]>
   readNotification(id: string): Promise<T.Notification>
+
+  upcomingEvents(): Promise<T.UpcomingEvent[]>
+  registerForEvent(bookingId: string): Promise<{ bookingId: string; registrationId: string; registrationStatus: string; ticketCode: string; registered: boolean; registeredCount: number }>
+  unregisterForEvent(bookingId: string): Promise<{ bookingId: string; registered: boolean; registeredCount: number }>
+  requestEventRefund(bookingId: string): Promise<{ bookingId: string; registrationId: string; registrationStatus: string }>
+  refundRequests(): Promise<T.RefundRequest[]>
+  clubEventStats(): Promise<T.ClubEventStat[]>
+  processEventRefund(registrationId: string): Promise<{ registrationId: string; status: string }>
 
   history(): Promise<T.HistoryEntry[]>
 }

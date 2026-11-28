@@ -11,6 +11,7 @@ const LIVE = 5000
 export const keys = {
   me: ['me'] as const,
   users: ['users'] as const,
+  pendingUsers: ['pendingUsers'] as const,
   clubs: ['clubs'] as const,
   spaces: ['spaces'] as const,
   items: ['items'] as const,
@@ -21,12 +22,16 @@ export const keys = {
   timetable: (q: T.TimetableQuery) => ['timetable', q] as const,
   letter: (id: string) => ['letter', id] as const,
   notifications: ['notifications'] as const,
+  upcomingEvents: ['upcomingEvents'] as const,
+  refundRequests: ['refundRequests'] as const,
+  clubEventStats: ['clubEventStats'] as const,
   history: ['history'] as const,
 }
 
 /* Reads */
 
 export const useUsers = () => useQuery({ queryKey: keys.users, queryFn: api.users, staleTime: 60_000 })
+export const usePendingUsers = () => useQuery({ queryKey: keys.pendingUsers, queryFn: api.pendingUsers, refetchInterval: LIVE })
 export const useClubs = () => useQuery({ queryKey: keys.clubs, queryFn: api.clubs, staleTime: 60_000 })
 export const useSpaces = () => useQuery({ queryKey: keys.spaces, queryFn: api.spaces, staleTime: 30_000 })
 export const useItems = () => useQuery({ queryKey: keys.items, queryFn: api.items, staleTime: 30_000 })
@@ -52,6 +57,11 @@ export const useLetter = (id: string | undefined) =>
   useQuery({ queryKey: keys.letter(id ?? ''), queryFn: () => api.letter(id!), enabled: !!id, refetchInterval: LIVE })
 
 export const useNotifications = () => useQuery({ queryKey: keys.notifications, queryFn: api.notifications, refetchInterval: LIVE })
+export const useUpcomingEvents = () => useQuery({ queryKey: keys.upcomingEvents, queryFn: api.upcomingEvents, refetchInterval: LIVE })
+export const useRefundRequests = (enabled = true) =>
+  useQuery({ queryKey: keys.refundRequests, queryFn: api.refundRequests, refetchInterval: LIVE, enabled })
+export const useClubEventStats = (enabled = true) =>
+  useQuery({ queryKey: keys.clubEventStats, queryFn: api.clubEventStats, refetchInterval: LIVE, enabled })
 
 export const useHistory = () => useQuery({ queryKey: keys.history, queryFn: api.history })
 
@@ -81,6 +91,12 @@ export const useSaveSpace = () => useChange(({ id, body }: { id?: string; body: 
 export const useDeleteSpace = () => useChange((id: string) => api.deleteSpace(id))
 export const useSaveItem = () => useChange(({ id, body }: { id?: string; body: T.ItemBody }) => (id ? api.updateItem(id, body) : api.createItem(body)))
 export const useDeleteItem = () => useChange((id: string) => api.deleteItem(id))
+export const useApproveUser = () => useChange((id: string) => api.approveUser(id))
+export const useRejectUser = () => useChange((id: string) => api.rejectUser(id))
+export const useRegisterForEvent = () => useChange((bookingId: string) => api.registerForEvent(bookingId))
+export const useUnregisterForEvent = () => useChange((bookingId: string) => api.unregisterForEvent(bookingId))
+export const useRequestEventRefund = () => useChange((bookingId: string) => api.requestEventRefund(bookingId))
+export const useProcessEventRefund = () => useChange((registrationId: string) => api.processEventRefund(registrationId))
 
 /** Looks up names by ID from lists the page already has. */
 export function useLookups() {

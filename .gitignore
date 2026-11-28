@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime database JSON files (seed is committed separately in backend/seed/)
+/data/
+data/
+
+# C++ CMake build artifacts
+/backend/build/
+backend/build/
+cmake-build-*/
+*.exe
+*.obj
+*.o
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.env

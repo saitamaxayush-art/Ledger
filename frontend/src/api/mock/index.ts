@@ -151,8 +151,38 @@ export const mockApi: Api = {
     call((db) => {
       const u = db.users.find((x) => x.username === body.username?.trim().toLowerCase() && x.password === body.password)
       if (!u) return fail('UNAUTHORIZED', 'That username and password do not match a demo account.')
+      if (u.approved === false) return fail('FORBIDDEN', 'Your account is waiting for admin approval. Ask an admin to approve it first.')
       return { token: `mock.${u.id}.${Math.random().toString(36).slice(2, 10)}`, user: publicUser(u) }
     }),
+
+  register: (body) =>
+    call(
+      (db) => {
+        const username = body.username?.trim().toLowerCase() ?? ''
+        if (username.length < 3) fail('VALIDATION', 'Username must be at least 3 characters.', 'username')
+        if (!body.password || body.password.length < 4) fail('VALIDATION', 'Password must be at least 4 characters.', 'password')
+        if (!body.name?.trim()) fail('VALIDATION', 'Enter your full name.', 'name')
+        if (db.users.some((x) => x.username === username)) fail('VALIDATION', 'That username is already taken.', 'username')
+        const autoApproved = body.role === 'STUDENT'
+        const created = {
+          id: nextId(db, 'u'),
+          username,
+          password: body.password,
+          name: body.name.trim(),
+          role: body.role,
+          department: body.department.trim() || 'Department A',
+          clubIds: body.clubIds ?? [],
+          mentorOfClubIds: body.mentorOfClubIds ?? [],
+          approved: autoApproved,
+        }
+        db.users.push(created)
+        if (autoApproved) {
+          return { token: `mock.${created.id}.${Math.random().toString(36).slice(2, 10)}`, user: publicUser(created), pendingApproval: false }
+        }
+        return { user: publicUser(created), pendingApproval: true }
+      },
+      { write: true },
+    ),
 
   me: () => call((db) => currentUser(db)),
 
@@ -161,6 +191,35 @@ export const mockApi: Api = {
       currentUser(db)
       return db.users.map(publicUser)
     }),
+
+  pendingUsers: () =>
+    call((db) => {
+      requireAdmin(currentUser(db))
+      return db.users.filter((u) => u.approved === false).map(publicUser)
+    }),
+
+  approveUser: (id) =>
+    call(
+      (db) => {
+        requireAdmin(currentUser(db))
+        const u = db.users.find((x) => x.id === id) ?? fail('NOT_FOUND', 'That user does not exist.')
+        u.approved = true
+        return publicUser(u)
+      },
+      { write: true },
+    ),
+
+  rejectUser: (id) =>
+    call(
+      (db) => {
+        requireAdmin(currentUser(db))
+        const u = db.users.find((x) => x.id === id) ?? fail('NOT_FOUND', 'That user does not exist.')
+        if (u.approved !== false) fail('INVALID_STATE', 'That account is already approved.')
+        db.users = db.users.filter((x) => x.id !== id)
+        return { id }
+      },
+      { write: true },
+    ),
 
   clubs: () =>
     call((db) => {
@@ -504,6 +563,52 @@ export const mockApi: Api = {
       const u = currentUser(db)
       return db.notifications.filter((n) => n.userId === u.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     }),
+
+  upcomingEvents: () =>
+    call((db) => {
+      currentUser(db)
+      const t = today()
+      return db.bookings
+        .filter((b) => b.type === 'EVENT' && b.status === 'APPROVED' && b.date >= t)
+        .sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime))
+        .map((b) => {
+          const sp = db.spaces.find((s) => s.id === b.spaceId)
+          const cl = db.clubs.find((c) => c.id === b.clubId)
+          return {
+            bookingId: b.id,
+            title: b.title,
+            date: b.date,
+            dayOfWeek: new Date(`${b.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long' }),
+            startTime: b.startTime,
+            endTime: b.endTime,
+            spaceId: b.spaceId,
+            spaceName: sp?.name ?? 'Campus space',
+            building: sp?.building ?? '',
+            clubId: b.clubId ?? '',
+            clubName: cl?.name ?? 'Campus club',
+            capacity: sp?.capacity ?? 0,
+            isPaid: !!b.isPaid,
+            ticketPrice: b.ticketPrice ?? 0,
+            registeredCount: 0,
+            registeredByMe: false,
+          }
+        })
+    }),
+
+  registerForEvent: (bookingId) =>
+    call(() => ({
+      bookingId,
+      registrationId: 'er-mock',
+      registrationStatus: 'CONFIRMED',
+      ticketCode: `LDG-${Math.random().toString(36).slice(2, 6).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
+      registered: true,
+      registeredCount: 1,
+    })),
+  unregisterForEvent: (bookingId) => call(() => ({ bookingId, registered: false, registeredCount: 0 })),
+  requestEventRefund: (bookingId) => call(() => ({ bookingId, registrationId: 'er-mock', registrationStatus: 'REFUND_REQUESTED' })),
+  refundRequests: () => call(() => []),
+  clubEventStats: () => call(() => []),
+  processEventRefund: (registrationId) => call(() => ({ registrationId, status: 'REFUNDED' })),
 
   readNotification: (id) =>
     call(

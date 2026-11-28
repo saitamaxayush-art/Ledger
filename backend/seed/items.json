@@ -1,0 +1,8 @@
+[
+  { "id": "i-mic", "name": "Wireless microphone", "totalQuantity": 6 },
+  { "id": "i-projector", "name": "Projector", "totalQuantity": 3 },
+  { "id": "i-speaker", "name": "Speaker set", "totalQuantity": 2 },
+  { "id": "i-chairs", "name": "Extra chairs", "totalQuantity": 120 },
+  { "id": "i-table", "name": "Folding table", "totalQuantity": 20 },
+  { "id": "i-extension", "name": "Extension board", "totalQuantity": 15 }
+]

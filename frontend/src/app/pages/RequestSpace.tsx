@@ -12,7 +12,7 @@ import { useToast } from '../../components/Toast'
 import { formatLongDate, today } from '../../lib/time'
 import { slotFromParams, SPACE_TYPE_LABEL } from './Availability'
 
-type Errors = Partial<Record<'clubId' | 'title' | 'purpose' | 'spaceId' | 'date' | 'startTime' | 'endTime' | 'items', string>>
+type Errors = Partial<Record<'clubId' | 'title' | 'purpose' | 'ticketPrice' | 'spaceId' | 'date' | 'startTime' | 'endTime' | 'items', string>>
 
 export default function RequestSpace() {
   useTitle('Request a space')
@@ -24,6 +24,8 @@ export default function RequestSpace() {
   const [clubId, setClubId] = useState(user.clubIds[0] ?? '')
   const [title, setTitle] = useState('')
   const [purpose, setPurpose] = useState('')
+  const [isPaid, setIsPaid] = useState(false)
+  const [ticketPrice, setTicketPrice] = useState('100')
   const [slot, setSlot] = useState<Slot>(() => slotFromParams(params))
   const [spaceId, setSpaceId] = useState(params.get('space') ?? '')
   const [qty, setQty] = useState<Record<string, number>>({})
@@ -41,8 +43,9 @@ export default function RequestSpace() {
   const create = useCreateEvent()
 
   const myClubs = clubs.data?.filter((c) => user.clubIds.includes(c.id)) ?? []
-  const club = myClubs.find((c) => c.id === clubId)
-  const mentors = users.data?.filter((u) => u.mentorOfClubIds.includes(clubId)) ?? []
+  const activeClubId = clubId || myClubs[0]?.id || ''
+  const club = myClubs.find((c) => c.id === activeClubId)
+  const mentors = users.data?.filter((u) => u.mentorOfClubIds.includes(activeClubId)) ?? []
   const status = (id: string) => availability.data?.find((a) => a.spaceId === id)
   const chosen = spaces.data?.find((s) => s.id === spaceId)
   const chosenStatus = status(spaceId)
@@ -71,9 +74,10 @@ export default function RequestSpace() {
     e.preventDefault()
     setBanner(null)
     const errs: Errors = {}
-    if (!clubId) errs.clubId = 'Choose your club.'
+    if (!activeClubId) errs.clubId = 'Choose your club.'
     if (title.trim().length < 3) errs.title = 'Give the event a name of at least 3 characters.'
     if (purpose.trim().length < 10) errs.purpose = 'Describe the event in at least 10 characters.'
+    if (isPaid && (!Number.isInteger(Number(ticketPrice)) || Number(ticketPrice) <= 0)) errs.ticketPrice = 'Enter a whole-number ticket price above 0.'
     if (!spaceId) errs.spaceId = 'Choose a space.'
     setErrors(errs)
     if (Object.keys(errs).length) {
@@ -81,7 +85,18 @@ export default function RequestSpace() {
       return
     }
     create.mutate(
-      { clubId, title, purpose, spaceId, date: slot.date, startTime: slot.start, endTime: slot.end, items: picked.map(([itemId, quantity]) => ({ itemId, quantity })) },
+      {
+        clubId: activeClubId,
+        title,
+        purpose,
+        spaceId,
+        date: slot.date,
+        startTime: slot.start,
+        endTime: slot.end,
+        items: picked.map(([itemId, quantity]) => ({ itemId, quantity })),
+        isPaid,
+        ticketPrice: isPaid ? Number(ticketPrice) : 0,
+      },
       {
         onSuccess: ({ letter }) => {
           toast(`Sent to ${mentors.map((m) => m.name).join(' and ') || 'your mentor'}. The slot is held for you until they decide.`)
@@ -114,7 +129,7 @@ export default function RequestSpace() {
             <legend className="mb-4 font-serif text-[22px]">The event</legend>
             <Field label="Club" error={errors.clubId}>
               {(p) => (
-                <select {...p} className="field" value={clubId} onChange={(e) => setClubId(e.target.value)}>
+                <select {...p} className="field" value={activeClubId} onChange={(e) => setClubId(e.target.value)}>
                   {myClubs.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name}
@@ -139,6 +154,31 @@ export default function RequestSpace() {
                 />
               )}
             </Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Event entry">
+                {(p) => (
+                  <select {...p} className="field" value={isPaid ? 'paid' : 'unpaid'} onChange={(e) => setIsPaid(e.target.value === 'paid')}>
+                    <option value="unpaid">Unpaid (free entry)</option>
+                    <option value="paid">Paid (ticketed)</option>
+                  </select>
+                )}
+              </Field>
+              {isPaid && (
+                <Field label="Ticket price (Rs.)" error={errors.ticketPrice}>
+                  {(p) => (
+                    <input
+                      {...p}
+                      type="number"
+                      min={1}
+                      inputMode="numeric"
+                      className="field"
+                      value={ticketPrice}
+                      onChange={(e) => setTicketPrice(e.target.value)}
+                    />
+                  )}
+                </Field>
+              )}
+            </div>
           </fieldset>
 
           <fieldset className="space-y-5">

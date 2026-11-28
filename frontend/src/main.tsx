@@ -6,9 +6,9 @@ import '@fontsource-variable/newsreader/opsz.css'
 import '@fontsource-variable/instrument-sans'
 import './index.css'
 import { ApiError } from './api/errors'
-import { AuthProvider, UNAUTHORIZED_EVENT } from './auth/AuthProvider'
+import { AuthProvider, UNAUTHORIZED_EVENT, useUser } from './auth/AuthProvider'
 import { RequireAuth, RequireRole } from './auth/guards'
-import { canBookLecture, canRequest, isAdmin, seesRequests } from './auth/roles'
+import { canBookLecture, canRequest, isAdmin, notStudent, seesRequests } from './auth/roles'
 import { ThemeProvider } from './theme/ThemeProvider'
 import { ToastProvider } from './components/Toast'
 import Privacy from './pages/Privacy'
@@ -25,6 +25,7 @@ const Studio = import.meta.env.DEV ? lazy(() => import('./frames/Studio')) : nul
 const Login = lazy(() => import('./pages/Login'))
 const AppLayout = lazy(() => import('./app/AppLayout').then((m) => ({ default: m.AppLayout })))
 const Overview = lazy(() => import('./app/pages/Overview'))
+const StudentEvents = lazy(() => import('./app/pages/StudentEvents'))
 const Availability = lazy(() => import('./app/pages/Availability'))
 const Bookings = lazy(() => import('./app/pages/Bookings'))
 const RequestSpace = lazy(() => import('./app/pages/RequestSpace'))
@@ -59,6 +60,11 @@ function Page({ el }: { el: ReactNode }) {
   return <Suspense fallback={<div role="status" aria-label="Loading" className="min-h-[50svh]" />}>{el}</Suspense>
 }
 
+function AppHome() {
+  const user = useUser()
+  return <Page el={user.role === 'STUDENT' ? <StudentEvents /> : <Overview />} />
+}
+
 function Only({ allow, who, el }: { allow: Parameters<typeof RequireRole>[0]['allow']; who: string; el: ReactNode }) {
   return (
     <RequireRole allow={allow} who={who}>
@@ -83,15 +89,15 @@ createRoot(document.getElementById('root')!).render(
                   <Route path="/login" element={<Login />} />
                   <Route element={<RequireAuth />}>
                     <Route path="/app" element={<AppLayout />}>
-                      <Route index element={<Page el={<Overview />} />} />
-                      <Route path="availability" element={<Page el={<Availability />} />} />
-                      <Route path="bookings" element={<Page el={<Bookings />} />} />
+                      <Route index element={<AppHome />} />
+                      <Route path="availability" element={<Only allow={notStudent} who="club members, faculty and admins" el={<Availability />} />} />
+                      <Route path="bookings" element={<Only allow={notStudent} who="club members, faculty and admins" el={<Bookings />} />} />
                       <Route path="request" element={<Only allow={canRequest} who="club members" el={<RequestSpace />} />} />
                       <Route path="requests" element={<Only allow={seesRequests} who="club members, mentors, HODs and admins" el={<Requests />} />} />
                       <Route path="extra-lecture" element={<Only allow={canBookLecture} who="faculty and HODs" el={<ExtraLecture />} />} />
                       <Route path="notifications" element={<Page el={<Notifications />} />} />
-                      <Route path="letters/:id" element={<Page el={<LetterPage />} />} />
-                      <Route path="history" element={<Page el={<HistoryPage />} />} />
+                      <Route path="letters/:id" element={<Only allow={notStudent} who="club members, mentors, HODs and admins" el={<LetterPage />} />} />
+                      <Route path="history" element={<Only allow={notStudent} who="club members, faculty and admins" el={<HistoryPage />} />} />
                       <Route path="admin/timetable" element={<Only allow={isAdmin} who="admins" el={<Timetable />} />} />
                       <Route path="admin/allocations" element={<Only allow={isAdmin} who="admins" el={<Allocations />} />} />
                       <Route path="admin/resources" element={<Only allow={isAdmin} who="admins" el={<Resources />} />} />

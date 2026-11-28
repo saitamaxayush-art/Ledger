@@ -44,9 +44,13 @@ const post = <T>(path: string, body: unknown = {}) => request<T>('POST', path, b
 
 export const httpApi: Api = {
   login: (body) => post('/auth/login', body),
+  register: (body) => post('/auth/register', body),
   me: () => get('/auth/me'),
 
   users: () => get('/users'),
+  pendingUsers: () => get('/users/pending'),
+  approveUser: (id) => post(`/users/${id}/approve`),
+  rejectUser: (id) => post(`/users/${id}/reject`),
   clubs: () => get('/clubs'),
 
   spaces: () => get('/spaces'),
@@ -78,6 +82,14 @@ export const httpApi: Api = {
 
   notifications: () => get('/notifications'),
   readNotification: (id) => post(`/notifications/${id}/read`),
+
+  upcomingEvents: () => get('/events/upcoming'),
+  registerForEvent: (bookingId) => post(`/events/${bookingId}/register`),
+  unregisterForEvent: (bookingId) => post(`/events/${bookingId}/unregister`),
+  requestEventRefund: (bookingId) => post(`/events/${bookingId}/request-refund`),
+  refundRequests: () => get('/events/refund-requests'),
+  clubEventStats: () => get('/events/my-club-stats'),
+  processEventRefund: (registrationId) => post(`/events/registrations/${registrationId}/refund`),
 
   history: () => get('/history'),
 }

@@ -11,6 +11,7 @@ type Auth = {
   /** Set when the session ended on its own, so the sign-in page can say why. */
   notice: string | null
   login: (username: string, password: string) => Promise<User>
+  register: (body: import('../api').RegisterBody) => Promise<import('../api').RegisterResult>
   logout: (notice?: string) => void
 }
 
@@ -78,7 +79,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [client],
   )
 
-  const value = useMemo(() => ({ status, user, notice, login, logout }), [status, user, notice, login, logout])
+  const register = useCallback(
+    async (body: import('../api').RegisterBody) => {
+      const result = await api.register(body)
+      if (result.token) {
+        token.set(result.token)
+        client.clear()
+        setUser(result.user)
+        setNotice(null)
+        setStatus('signedIn')
+      }
+      return result
+    },
+    [client],
+  )
+
+  const value = useMemo(() => ({ status, user, notice, login, register, logout }), [status, user, notice, login, register, logout])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 

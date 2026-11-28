@@ -1,0 +1,5 @@
+[
+  { "id": "club-coding", "name": "Coding Club (demo)", "department": "Department A" },
+  { "id": "club-music", "name": "Music Club (demo)", "department": "Department A" },
+  { "id": "club-robotics", "name": "Robotics Club (demo)", "department": "Department B" }
+]

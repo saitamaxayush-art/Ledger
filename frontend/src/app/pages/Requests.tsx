@@ -3,13 +3,119 @@ import { useState } from 'react'
 import type { BookingStatus } from '../../api/types'
 import { useUser } from '../../auth/AuthProvider'
 import { canRequest, canSign, isAdmin, isMentor } from '../../auth/roles'
-import { useBookings, useClubs, useLookups } from '../../hooks/queries'
+import { useBookings, useClubEventStats, useClubs, useLookups, useProcessEventRefund, useRefundRequests } from '../../hooks/queries'
 import { BookingRow } from '../../components/booking'
 import { CancelBookingButton, canCancel } from '../../components/CancelBooking'
 import { BOOKING_STATUS_TEXT } from '../../components/Status'
-import { Empty, ErrorState, Loading, PageHeader, Section, useTitle } from '../../components/ui'
+import { Button, Empty, ErrorState, Loading, PageHeader, Section, useTitle } from '../../components/ui'
 import { LinkButton } from '../../components/LinkButton'
+import { useToast } from '../../components/Toast'
 import { today } from '../../lib/time'
+
+function RefundRequests() {
+  const q = useRefundRequests()
+  const process = useProcessEventRefund()
+  const toast = useToast()
+
+  if (q.isPending || q.isError || q.data.length === 0) return null
+
+  return (
+    <Section title="Ticket refund requests" aside={<span className="text-muted">{q.data.length} pending</span>}>
+      <ul data-rows className="border-b border-line">
+        {q.data.map((r) => (
+          <li key={r.registrationId} className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-3">
+            <div>
+              <p className="font-semibold">
+                {r.studentName} · {r.eventTitle}
+              </p>
+              <p className="text-[13px] text-muted">
+                Ticket {r.ticketCode} · Rs. {r.ticketPrice} · {r.eventDate}
+              </p>
+            </div>
+            <Button
+              size="sm"
+              busy={process.isPending}
+              onClick={() =>
+                process.mutate(r.registrationId, {
+                  onSuccess: () => toast(`Approved refund of Rs. ${r.ticketPrice} and cancelled ${r.studentName}'s ticket.`),
+                })
+              }
+            >
+              Approve refund &amp; cancel ticket
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
+function ClubEventStats() {
+  const q = useClubEventStats()
+  const [expanded, setExpanded] = useState<string | null>(null)
+
+  if (q.isPending || q.isError || q.data.length === 0) return null
+
+  return (
+    <Section title="Approved event bookings & attendance" aside={<span className="text-muted">{q.data.length} events</span>}>
+      <ul data-rows className="border-b border-line">
+        {q.data.map((ev) => {
+          const isOpen = expanded === ev.bookingId
+          return (
+            <li key={ev.bookingId} className="border-t border-line py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-semibold">{ev.title}</p>
+                    <span className="rounded-[4px] border border-line px-2 py-0.5 text-xs text-muted">
+                      {ev.clubName}
+                    </span>
+                    <span className="rounded-[4px] border border-line px-2 py-0.5 text-xs font-medium">
+                      {ev.isPaid ? `Paid · Rs. ${ev.ticketPrice}` : 'Free'}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[13px] text-muted">
+                    {ev.dayOfWeek}, {ev.date} · {ev.startTime}–{ev.endTime} · {ev.spaceName}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="text-right">
+                    <p className="text-sm font-semibold tabular-nums">
+                      {ev.bookedCount}{ev.capacity > 0 ? ` / ${ev.capacity}` : ''} students booked
+                    </p>
+                    {ev.refundRequestedCount > 0 && (
+                      <p className="text-xs text-muted">{ev.refundRequestedCount} refund pending</p>
+                    )}
+                  </div>
+                  {ev.attendees.length > 0 && (
+                    <Button size="sm" tone="line" onClick={() => setExpanded(isOpen ? null : ev.bookingId)}>
+                      {isOpen ? 'Hide list' : 'View list'}
+                    </Button>
+                  )}
+                </div>
+              </div>
+              {isOpen && ev.attendees.length > 0 && (
+                <ul className="mt-3 space-y-1.5 rounded-[6px] border border-line bg-surface p-3 text-[13px]">
+                  {ev.attendees.map((a) => (
+                    <li key={a.registrationId} className="flex items-center justify-between gap-2">
+                      <span>
+                        <span className="font-medium">{a.studentName}</span>{' '}
+                        <span className="font-mono text-xs text-muted">({a.ticketCode})</span>
+                      </span>
+                      <span className="text-xs text-muted">
+                        {a.status === 'REFUND_REQUESTED' ? 'Refund requested' : 'Confirmed'}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </Section>
+  )
+}
 
 function Waiting() {
   const q = useBookings({ awaiting: 'me' }, { live: true })
@@ -137,6 +243,8 @@ export default function Requests() {
       />
       <div className="space-y-12">
         {canSign(user) && <Waiting />}
+        {canRequest(user) && <RefundRequests />}
+        {canRequest(user) && <ClubEventStats />}
         {canRequest(user) && <ClubRequests title="Requests from your clubs" clubIds={user.clubIds} />}
         {isMentor(user) && <ClubRequests title="Clubs you mentor" clubIds={user.mentorOfClubIds} />}
         {user.role === 'HOD' && <DepartmentRequests />}

@@ -2,6 +2,7 @@
 import type { Role, User } from '../api/types'
 
 export const ROLE_LABEL: Record<Role, string> = {
+  STUDENT: 'Student',
   CLUB_MEMBER: 'Club member',
   FACULTY: 'Faculty',
   HOD: 'Head of department',
@@ -10,6 +11,8 @@ export const ROLE_LABEL: Record<Role, string> = {
 
 export const isMentor = (u: User) => u.mentorOfClubIds.length > 0
 export const isAdmin = (u: User) => u.role === 'ADMIN'
+export const isStudent = (u: User) => u.role === 'STUDENT'
+export const notStudent = (u: User) => u.role !== 'STUDENT'
 export const canRequest = (u: User) => u.role === 'CLUB_MEMBER'
 export const canBookLecture = (u: User) => u.role === 'FACULTY' || u.role === 'HOD'
 /** People who sign letters: mentors and HODs. */
