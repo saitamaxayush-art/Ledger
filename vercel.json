@@ -4,8 +4,31 @@
     "frontend": {
       "root": "frontend/",
       "framework": "vite",
-      "rewrites": [{ "source": "/((?!api(?:/|$)).*)", "destination": "/index.html" }]
+      "rewrites": [
+        {
+          "source": "/((?!api(?:/|$)).*)",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    "backend": {
+      "root": "backend/",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
     }
   },
-  "rewrites": [{ "source": "/(.*)", "destination": { "service": "frontend" } }]
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
 }
