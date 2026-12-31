@@ -171,7 +171,16 @@ export default function Login() {
               <>
                 <Field label="Role">
                   {(p) => (
-                    <select {...p} className="field" value={role} onChange={(e) => setRole(e.target.value as Role)}>
+                    <select
+                      {...p}
+                      className="field"
+                      value={role}
+                      onChange={(e) => {
+                        const nextRole = e.target.value as Role
+                        setRole(nextRole)
+                        if (nextRole === 'CLUB_MEMBER' && !clubId) setClubId(DEMO_CLUBS[0].id)
+                      }}
+                    >
                       <option value="STUDENT">Student (instant access)</option>
                       <option value="CLUB_MEMBER">Club member (requires admin approval)</option>
                       <option value="FACULTY">Faculty (requires admin approval)</option>

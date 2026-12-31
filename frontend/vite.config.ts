@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { APP_NAME } from './src/config.ts'
 
+const apiTarget = process.env.VITE_API_TARGET || 'http://localhost:8080'
+
 export default defineConfig({
   plugins: [
     react(),
@@ -15,9 +17,9 @@ export default defineConfig({
   ],
   server: {
     // When VITE_USE_MOCK=false, calls to /api go to the C++ backend.
-    proxy: { '/api': 'http://localhost:8080' },
+    proxy: { '/api': apiTarget },
   },
   preview: {
-    proxy: { '/api': 'http://localhost:8080' },
+    proxy: { '/api': apiTarget },
   },
 })
